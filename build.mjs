@@ -66,7 +66,7 @@ function layout({ title, description, section, body }) {
         `<a href="${href}"${section === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     </div>
   </header>
-  <main id="main" class="shell">${body}</main>
+  <main id="main"${section === '/' ? '' : ' class="shell"'}>${body}</main>
   <footer class="shell footer"><a href="/">${siteName}</a><a href="/writing/">浏览全部写作</a></footer>
 </body>
 </html>`
@@ -150,13 +150,25 @@ await mkdir(output, { recursive: true })
 await Promise.all([
   cp(new URL('site.css', root), new URL('site.css', output)),
   cp(new URL('fonts/', root), new URL('fonts/', output), { recursive: true }),
+  cp(new URL('images/', root), new URL('images/', output), { recursive: true }),
 ])
 await Promise.all([
   page('/', {
     title: siteName, description: profile.intro, section: '/',
     body: `<section class="site-intro">
-      <h1>${escape(profile.name)}</h1>
-      <p>${escape(profile.intro)}</p>
+      <div class="shell site-intro-inner">
+        <div class="site-intro-copy">
+          <h1>${escape(profile.name)}</h1>
+          <p>${escape(profile.intro)}</p>
+          <a class="intro-link" href="#featured-writing">阅读精选写作 <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="site-intro-image" src="/images/engineering-workbench.webp" width="1200" height="800" alt="" fetchpriority="high">
+      </div>
+    </section>
+    <div class="shell home-content">
+    <section class="home-section" aria-labelledby="featured-writing">
+      <div class="section-heading"><h2 id="featured-writing">精选写作</h2><a href="/writing/">全部写作</a></div>
+      <ul class="entries">${featuredWritings.map((item) => entry(item)).join('')}</ul>
     </section>
     <section class="home-section" aria-labelledby="education">
       <div class="section-heading"><h2 id="education">学习经历</h2></div>
@@ -168,26 +180,26 @@ await Promise.all([
       <div class="section-heading"><h2 id="featured-projects">代表项目</h2><a href="/projects/">所有项目</a></div>
       <ul class="projects">${featuredProjects.map((item) => projectPreview(item)).join('')}</ul>
     </section>` : ''}
-    <section class="home-section"><div class="section-heading"><h2>精选写作</h2><a href="/writing/">全部写作</a></div>
-      <ul class="entries">${featuredWritings.map((item) => entry(item)).join('')}</ul>
-    </section>`,
+    </div>`,
   }),
   page('/projects/', {
     title: '项目', description: '工程项目的背景、实现、取舍与验证。', section: '/projects/',
     body: `${heading('项目', '工程项目的背景、实现、取舍与验证。')}
-      <ul class="projects">${listedProjects.map((item) => projectPreview(item, 'h2')).join('')}</ul>`,
+      <ul class="projects project-index">${listedProjects.map((item) => projectPreview(item, 'h2')).join('')}</ul>`,
   }),
   page('/writing/', {
     title: '写作', description: '技术文章、学习笔记和个人随笔。', section: '/writing/',
     body: `${heading('写作', '技术文章、学习笔记和个人随笔。')}
+      <div class="writing-index">
       <nav class="category-nav" aria-label="写作分类">${kinds.map((kind, index) =>
         `<a href="#category-${index}">${kind}</a>`).join('')}</nav>
-      ${kinds.map((kind, index) => {
+      <div>${kinds.map((kind, index) => {
         const items = writings.filter((item) => item.kind === kind)
         return `<section class="writing-section" id="category-${index}"><h2>${kind}</h2>
           ${items.length ? `<ul class="entries">${items.map((item) => entry(item)).join('')}</ul>` :
             '<p>暂无公开内容。</p>'}</section>`
-      }).join('')}`,
+      }).join('')}</div>
+      </div>`,
   }),
   page('/about/', {
     title: '关于', description: '关于工程与思考。', section: '/about/',

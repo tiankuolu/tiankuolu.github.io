@@ -8,6 +8,10 @@ const output = new URL('./dist/', import.meta.url)
 const assetTypes = {
   '/site.css': 'text/css; charset=utf-8',
   '/fonts/type.css': 'text/css; charset=utf-8',
+  '/fonts/lora-latin.woff2': 'font/woff2',
+  '/fonts/poppins-regular-latin.woff2': 'font/woff2',
+  '/fonts/poppins-semibold-latin.woff2': 'font/woff2',
+  '/images/engineering-workbench.webp': 'image/webp',
   '/fonts/noto-sans-sc.woff2': 'font/woff2',
   '/fonts/noto-serif-sc.woff2': 'font/woff2',
   '/fonts/noto-sans-sc-extended.woff2': 'font/woff2',
