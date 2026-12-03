@@ -1,0 +1,14 @@
+{
+  "name": "engineering-notes",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "marked": "18.4.0"
+  }
+}
