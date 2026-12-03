@@ -1,7 +1,6 @@
 ---
 title: 工程与思考 · 个人网站
 summary: 用可独立分享的项目和文章页面，连接简历阅读与长期写作。
-featured: true
 cover: site
 ---
 

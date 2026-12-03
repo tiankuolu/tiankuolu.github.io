@@ -18,7 +18,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 
 async function collection(section) {
   const folder = new URL(`content/${section}/`, root)
-  const files = (await readdir(folder)).filter((name) => name.endsWith('.md'))
+  const files = (await readdir(folder)).filter((name) => name.endsWith('.md')).sort()
   return Promise.all(files.map(async (name) => {
     const source = (await readFile(new URL(name, folder), 'utf8')).replace(/\r\n/g, '\n')
     const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
@@ -110,8 +110,14 @@ function detail(item, section, label) {
   })
 }
 
-const [projects, writings] = await Promise.all([collection('projects'), collection('writing')])
+const [projects, writings, profileSource] = await Promise.all([
+  collection('projects'),
+  collection('writing'),
+  readFile(new URL('content/profile.json', root), 'utf8'),
+])
+const profile = JSON.parse(profileSource)
 const featuredProjects = projects.filter((item) => item.featured === 'true')
+const listedProjects = [...featuredProjects, ...projects.filter((item) => item.featured !== 'true')]
 const featuredWritings = writings.filter((item) => item.featured === 'true')
 
 async function prune(section, items) {
@@ -134,10 +140,16 @@ await Promise.all([
 ])
 await Promise.all([
   page('/', {
-    title: siteName, description: '工程项目、技术文章与个人随笔。', section: '/',
+    title: siteName, description: profile.intro, section: '/',
     body: `<section class="site-intro">
-      <h1>你好，欢迎来访。</h1>
-      <p>这里记录我做过的项目、技术选择背后的理由，以及一些还在思考的问题。</p>
+      <h1>${escape(profile.name)}</h1>
+      <p>${escape(profile.intro)}</p>
+    </section>
+    <section class="home-section" aria-labelledby="education">
+      <div class="section-heading"><h2 id="education">学习经历</h2></div>
+      <ul class="education-list">${profile.education.map(({ period, school, field }) =>
+        `<li><p class="education-period">${escape(period)}</p>
+          <div><h3>${escape(school)}</h3><p>${escape(field)}</p></div></li>`).join('')}</ul>
     </section>
     ${featuredProjects.length ? `<section class="home-section" aria-labelledby="featured-projects">
       <div class="section-heading"><h2 id="featured-projects">代表项目</h2><a href="/projects/">所有项目</a></div>
@@ -150,7 +162,7 @@ await Promise.all([
   page('/projects/', {
     title: '项目', description: '工程项目的背景、实现、取舍与验证。', section: '/projects/',
     body: `${heading('项目', '工程项目的背景、实现、取舍与验证。')}
-      <ul class="projects">${projects.map((item) => projectPreview(item, 'h2')).join('')}</ul>`,
+      <ul class="projects">${listedProjects.map((item) => projectPreview(item, 'h2')).join('')}</ul>`,
   }),
   page('/writing/', {
     title: '写作', description: '技术文章、学习笔记和个人随笔。', section: '/writing/',
@@ -166,9 +178,9 @@ await Promise.all([
   }),
   page('/about/', {
     title: '关于', description: '关于工程与思考。', section: '/about/',
-    body: `<article class="document">${heading('关于', '保存工程中的判断，也给随时变化的想法留一个地方。')}
+    body: `<article class="document">${heading(`关于 ${profile.name}`, profile.intro)}
       <div class="prose"><p><a href="/projects/">项目</a>记录问题、实现和验证。<a href="/writing/">写作</a>收录技术文章、学习笔记与个人随笔。</p>
-      <p>当前展示的是网站本身的工程案例，以及两篇写作示例。</p></div></article>`,
+      <p><a href="/#education">查看学习经历</a></p></div></article>`,
   }),
   ...projects.map((item) => detail(item, '/projects/', '项目')),
   ...writings.map((item) => detail(item, '/writing/', '写作')),

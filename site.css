@@ -64,10 +64,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .section-heading h2, .writing-section h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.43; }
 .section-heading > a, .back-link, .category-nav a { color: var(--accent); font-size: .9rem; }
 .section-heading > a { white-space: nowrap; }
+.education-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.education-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.education-list h3 { font-size: 1rem; font-weight: 650; }
+.education-list p { color: var(--muted); }
+.education-period { font-size: .875rem; font-variant-numeric: tabular-nums; }
 
 .entries, .projects { list-style: none; padding: 0; margin: 0; }
 .projects { display: grid; gap: 1.7rem; }
 .project-preview { min-width: 0; }
+.project-preview + .project-preview { padding-top: 1rem; border-top: 1px solid var(--line); }
 .project-preview a { display: block; text-decoration: none; }
 .project-preview a:hover .entry-title, .entry-title a:hover { text-decoration: underline; }
 .project-cover {
@@ -171,4 +177,5 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 @media (max-width: 23.5rem) {
   .header-inner { flex-wrap: wrap; }
   .site-intro h1 { font-size: 2.1rem; }
+  .education-list li { grid-template-columns: 1fr; gap: .2rem; }
 }
