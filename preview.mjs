@@ -16,6 +16,7 @@ const assetTypes = {
   '/fonts/noto-serif-sc.woff2': 'font/woff2',
   '/fonts/noto-sans-sc-extended.woff2': 'font/woff2',
   '/fonts/noto-serif-sc-extended.woff2': 'font/woff2',
+  '/fonts/noto-serif-sc-additional.woff2': 'font/woff2',
   '/fonts/noto-sans-sc-ofl.txt': 'text/plain; charset=utf-8',
   '/fonts/noto-serif-sc-ofl.txt': 'text/plain; charset=utf-8',
 }

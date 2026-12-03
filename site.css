@@ -7,15 +7,16 @@
   --line: #d8d1c5;
   --accent: #d97757;
   --accent-ink: #863d2a;
-  --serif: Lora, "Noto Serif SC Local", "Songti SC", SimSun, Georgia, serif;
-  --sans: Poppins, "Noto Sans SC Local", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --mono: "Cascadia Code", Consolas, monospace;
+  --chinese-serif: "Noto Serif SC Local", "Noto Serif CJK SC", "Songti SC", "STSong", SimSun;
+  --serif: Lora, var(--chinese-serif), Georgia, serif;
+  --ui: Poppins, var(--chinese-serif), serif;
+  --mono: "Cascadia Code", Consolas, var(--chinese-serif), monospace;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --site-width: 72rem;
   --reading-width: 46rem;
   --section-space: clamp(2.75rem, 6.5vw, 6rem);
   --ease: cubic-bezier(.2, .75, .3, 1);
-  font-family: var(--sans);
+  font-family: var(--ui);
   line-height: 1.75;
   background: var(--paper);
   color: var(--ink);
@@ -177,7 +178,7 @@ a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 5px; }
 .prose p:has(> img:only-child) { margin-block: 1.9rem .5rem; }
 .prose p > img:only-child { display: block; margin-inline: auto; }
 .document-technical .prose p > img:only-child { width: min(100%, 36rem); }
-.document-technical .prose p:has(> img:only-child) + p { max-width: 36rem; margin-inline: auto; color: var(--muted); font: .87rem/1.65 var(--sans); }
+.document-technical .prose p:has(> img:only-child) + p { max-width: 36rem; margin-inline: auto; color: var(--muted); font: .87rem/1.65 var(--ui); }
 .document-technical .prose p:has(> img:only-child) + p em { font-style: normal; }
 
 .footer {
