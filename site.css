@@ -133,6 +133,25 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .prose pre code { font-size: inherit; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { padding: .35rem .65rem; border: 1px solid var(--line); }
+body:has(.document-technical) { background: #faf6ed; }
+.document-technical .page-heading { padding-block: 1.3rem 2rem; }
+.document-technical .page-heading h1, .document-technical .prose {
+  font-family: Georgia, "Noto Serif SC Local", "Songti SC", "SimSun", serif;
+}
+.document-technical .page-heading h1 { font-size: clamp(2.15rem, 5vw, 3.35rem); }
+.document-technical .prose { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.9; }
+.document-technical .prose h2 { margin-block: 2.2rem .9rem; font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.document-technical .prose hr { margin-block: 2rem; border: 0; border-top: 1px solid #dfd3c0; }
+.document-technical .prose p:has(> img) { margin: 1.8rem 0 .45rem; }
+.document-technical .prose img { display: block; width: min(100%, 36rem); margin-inline: auto; }
+.document-technical .prose p:has(> img) + p {
+  max-width: 36rem;
+  margin-inline: auto;
+  color: var(--muted);
+  font: .87rem/1.65 var(--sans);
+}
+.document-technical .prose p:has(> img) + p em { font-style: normal; }
+
 .footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-block: 1.05rem 1.65rem; margin-top: 3.55rem; color: var(--muted); font-size: .9rem; }
 .footer a { text-decoration: none; }
 .footer a:hover { text-decoration: underline; }

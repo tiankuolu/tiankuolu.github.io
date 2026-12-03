@@ -18,7 +18,9 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 
 async function collection(section) {
   const folder = new URL(`content/${section}/`, root)
-  const files = (await readdir(folder)).filter((name) => name.endsWith('.md')).sort()
+  const entries = await readdir(folder, { withFileTypes: true })
+  const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.md')).map((entry) => entry.name).sort()
+  const directories = new Set(entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name))
   return Promise.all(files.map(async (name) => {
     const source = (await readFile(new URL(name, folder), 'utf8')).replace(/\r\n/g, '\n')
     const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
@@ -34,7 +36,13 @@ async function collection(section) {
     if (!meta.title || !meta.summary || (section === 'writing' && !kinds.includes(meta.kind))) {
       throw new Error(`缺少标题、摘要或有效分类：${name}`)
     }
-    return { ...meta, url: `/${section}/${slug}/`, body: marked.parse(match[2]) }
+    const figures = `${slug}-figures`
+    return {
+      ...meta,
+      url: `/${section}/${slug}/`,
+      body: marked.parse(match[2]),
+      figures: directories.has(figures) ? new URL(`${figures}/`, folder) : null,
+    }
   }))
 }
 
@@ -98,16 +106,21 @@ function projectPreview(item, titleTag = 'h3') {
   </li>`
 }
 
-function detail(item, section, label) {
-  return page(item.url, {
+async function detail(item, section, label) {
+  const technical = item.kind === '技术' ? ' document-technical' : ''
+  await page(item.url, {
     title: item.title, description: item.summary, section,
-    body: `<article class="document document-detail">
+    body: `<article class="document document-detail${technical}">
       <a class="back-link" href="${section}">返回${label}</a>
       ${heading(item.title, item.summary)}
       ${item.sample === 'true' ? '<p class="sample-note">写作示例</p>' : ''}
       <div class="prose">${item.body}</div>
     </article>`,
   })
+  if (item.figures) {
+    const directory = item.figures.pathname.split('/').at(-2)
+    await cp(item.figures, new URL(`${item.url.slice(1)}${directory}/`, output), { recursive: true })
+  }
 }
 
 const [projects, writings, profileSource] = await Promise.all([

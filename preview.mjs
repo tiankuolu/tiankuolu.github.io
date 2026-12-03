@@ -18,7 +18,8 @@ const assetTypes = {
 
 createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname
-  const assetType = assetTypes[path]
+  const isFigure = /^\/(?:writing|projects)\/([a-z0-9-]+)\/\1-figures\/[a-z0-9-]+\.svg$/.test(path)
+  const assetType = isFigure ? 'image/svg+xml' : assetTypes[path]
   if (!assetType && !/^\/(?:[a-z0-9-]+\/)*$/.test(path)) {
     response.writeHead(404).end()
     return
